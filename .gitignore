@@ -1,0 +1,20 @@
+# dependencies / build output
+node_modules/
+dist/
+
+# secrets & local config — NEVER commit these
+.env
+.env.*
+*.key
+service-account*.json
+firebase-debug-token*.txt
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# logs
+*.log
+npm-debug.log*

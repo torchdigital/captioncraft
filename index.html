@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CaptionCraft — Hybrid AI Captions &amp; Alt Text</title>
+<meta name="description" content="CaptionCraft writes photo captions and alt text with hybrid inference: Gemini Nano on-device when available, Gemini in the cloud when it isn't — all through Firebase AI Logic." />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◐</div>
+    <div>
+      <h1>CaptionCraft</h1>
+      <p class="tagline">Captions &amp; alt text for creators — written by whichever brain fits the moment.</p>
+    </div>
+  </div>
+  <div class="status-pills" aria-label="Engine status">
+    <span class="pill" id="nano-status">Gemini Nano: checking…</span>
+    <span class="pill" id="cloud-status">Cloud: checking…</span>
+  </div>
+</header>
+
+<section class="explainer" aria-label="The three pillars">
+  <div class="explainer-card">
+    <h2>🔒 Privacy</h2>
+    <p>First drafts of unreleased work are sensitive. On-device, the photo <strong>never leaves the machine</strong> — no upload, no queue, nothing to leak.</p>
+  </div>
+  <div class="explainer-card">
+    <h2>🎙️ Consistency</h2>
+    <p>One <strong>Voice Card</strong> drives both engines identically — swap the brain, keep the voice. One <strong>Brand Kit</strong> then drops the creator's signature mark, sign-off and © line onto every post, whichever brain wrote it.</p>
+  </div>
+  <div class="explainer-card">
+    <h2>⚡ Speed of delivery</h2>
+    <p>On-device answers in about a second, stamped with its <strong>measured time</strong> on every result. The cloud is there when you want more — not because you have to wait for it.</p>
+  </div>
+</section>
+
+<main class="layout">
+  <section class="panel input-panel" aria-label="Photo input">
+    <h2>1 · Pick a photo</h2>
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a photo here or click to choose a file">
+      <p class="dz-big">Drop a photo here</p>
+      <p class="dz-small">or click to choose a file — or use a sample below</p>
+      <input type="file" id="file-input" accept="image/*" hidden />
+    </div>
+    <div class="samples" role="group" aria-label="Sample photos">
+      <button type="button" class="sample-btn" data-sample="june-fashion">
+        <img src="assets/samples/sample-june-fashion.svg" alt="Sample: June's fashion flat-lay with a coral dress, heels and sunglasses" />
+        <span>June's look</span>
+      </button>
+      <button type="button" class="sample-btn" data-sample="june-beauty">
+        <img src="assets/samples/sample-june-beauty.svg" alt="Sample: June's beauty flat-lay with lipstick, brushes and a compact" />
+        <span>Beauty kit</span>
+      </button>
+      <button type="button" class="sample-btn" data-sample="beach-dog">
+        <img src="assets/samples/sample-beach-dog.svg" alt="Sample: dog on a beach at sunset" />
+        <span>Beach dog</span>
+      </button>
+    </div>
+    <figure id="preview-wrap" class="preview-wrap" hidden>
+      <img id="preview-img" alt="Selected photo preview" />
+      <figcaption id="preview-name"></figcaption>
+    </figure>
+
+    <h2>2 · Choose the brain</h2>
+    <div class="mode-group" role="radiogroup" aria-label="Inference mode">
+      <label class="mode-option">
+        <input type="radio" name="mode" value="auto" checked />
+        <span><strong>Auto</strong><small>On-device first, cloud fallback</small></span>
+      </label>
+      <label class="mode-option">
+        <input type="radio" name="mode" value="device" />
+        <span><strong>On-device only</strong><small>Private: photo never leaves the device</small></span>
+      </label>
+      <label class="mode-option">
+        <input type="radio" name="mode" value="cloud" />
+        <span><strong>Cloud</strong><small>Gemini in the cloud, every time</small></span>
+      </label>
+    </div>
+    <label class="demo-control">
+      <input type="checkbox" id="force-fallback" />
+      <span><strong>Demo control:</strong> simulate a device without Gemini Nano — watch Auto mode fall back to the cloud.</span>
+    </label>
+
+    <h2>3 · Set the house voice</h2>
+    <div class="voice-panel" aria-label="Voice Card">
+      <p class="voice-intro">One <strong>Voice Card</strong> drives both engines — the same prompt, the same guardrails. The hybrid switch never changes the voice.</p>
+      <label class="voice-field">Tone
+        <input type="text" id="voice-tone" autocomplete="off" />
+      </label>
+      <label class="voice-field">Caption structure
+        <input type="text" id="voice-structure" autocomplete="off" />
+      </label>
+      <label class="voice-field">Hashtag policy
+        <select id="voice-hashtags">
+          <option value="none">No hashtags</option>
+          <option value="up-to-2">Up to 2, if they fit</option>
+          <option value="up-to-3">Up to 3, if they fit</option>
+        </select>
+      </label>
+      <label class="voice-field">Alt-text format
+        <input type="text" id="voice-alt" autocomplete="off" />
+      </label>
+      <label class="voice-field">Banned words <small>(comma-separated, enforced on every result)</small>
+        <input type="text" id="voice-banned" autocomplete="off" placeholder="e.g. epic, must-have, game-changer" />
+      </label>
+      <button type="button" id="voice-reset" class="btn">Reset to house voice</button>
+    </div>
+
+    <div class="brand-panel" aria-label="Brand Kit">
+      <p class="voice-intro">The <strong>Brand Kit</strong> is the other half of consistency: your signature, dropped in at export. It applies <em>after</em> generation — identically on every result, whichever brain (or demo mode) wrote the text. Your mark stays on this device; it is never uploaded.</p>
+      <label class="voice-field">Brand profile
+        <select id="brand-profile"></select>
+      </label>
+      <div class="brand-profile-actions">
+        <button type="button" id="brand-add" class="btn">New profile</button>
+        <button type="button" id="brand-delete" class="btn">Delete profile</button>
+      </div>
+      <label class="voice-field">Creator name <small>(drawn as the signature when no mark image is set)</small>
+        <input type="text" id="brand-name" autocomplete="off" placeholder="e.g. June" />
+      </label>
+      <label class="voice-field">Signature mark <small>(PNG/SVG — stored only in this browser)</small>
+        <input type="file" id="brand-mark-file" accept="image/png,image/svg+xml,image/*" />
+      </label>
+      <div class="brand-mark-row">
+        <img id="brand-mark-preview" class="brand-mark-preview" alt="Signature mark preview" hidden />
+        <button type="button" id="brand-mark-clear" class="btn" hidden>Remove mark</button>
+      </div>
+      <label class="voice-field">Mark placement
+        <select id="brand-placement">
+          <option value="bottom-right">Bottom right</option>
+          <option value="bottom-left">Bottom left</option>
+          <option value="top-right">Top right</option>
+          <option value="top-left">Top left</option>
+        </select>
+      </label>
+      <label class="voice-field">Mark opacity <span id="brand-opacity-val">90%</span>
+        <input type="range" id="brand-opacity" min="10" max="100" step="5" />
+      </label>
+      <label class="voice-field">Sign-off line <small>(appended to the caption at export)</small>
+        <input type="text" id="brand-signoff" autocomplete="off" placeholder="e.g. xo, June" />
+      </label>
+      <label class="voice-field">Credit line <small>(the small © line)</small>
+        <input type="text" id="brand-credit" autocomplete="off" placeholder="e.g. © 2026 June" />
+      </label>
+      <label class="brand-credit-toggle">
+        <input type="checkbox" id="brand-credit-on" />
+        <span>Include the credit line on exported posts</span>
+      </label>
+    </div>
+
+    <button type="button" id="generate-btn" class="generate-btn" disabled>Write my caption</button>
+    <button type="button" id="compare-btn" class="compare-btn" disabled>Caption with BOTH brains — compare the voice</button>
+    <p id="status-line" class="status-line" role="status" aria-live="polite">Pick a photo to begin.</p>
+  </section>
+
+  <section class="panel output-panel" aria-label="Results">
+    <h2>4 · Watch the hybrid switch</h2>
+    <ol class="route" aria-label="Routing path of the last run">
+      <li class="route-node" id="route-photo"><span class="route-icon">🖼️</span><span>Photo</span></li>
+      <li class="route-arrow" aria-hidden="true">→</li>
+      <li class="route-node" id="route-device"><span class="route-icon">⚡</span><span>On-device<br /><small>Gemini Nano</small></span></li>
+      <li class="route-arrow" aria-hidden="true">→</li>
+      <li class="route-node" id="route-cloud"><span class="route-icon">☁️</span><span>Cloud<br /><small>Gemini</small></span></li>
+      <li class="route-arrow" aria-hidden="true">→</li>
+      <li class="route-node" id="route-result"><span class="route-icon">✍️</span><span>Caption</span></li>
+    </ol>
+    <div class="stats-bar" id="stats-bar" aria-label="Session statistics">
+      <span>Session:</span>
+      <span class="stat stat-device" id="stat-device">On-device × 0</span>
+      <span class="stat stat-cloud" id="stat-cloud">Cloud × 0</span>
+      <span class="stat stat-demo" id="stat-demo">Demo × 0</span>
+      <span class="stat" id="stat-avg">Avg latency: —</span>
+    </div>
+
+    <div id="results" class="results"></div>
+    <p id="empty-results" class="empty-results">No captions yet. Your results will appear here — each one stamped with the brain that wrote it.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>How it works:</strong> one SDK — Firebase AI Logic — two brains. On-device via <code>InferenceMode.ONLY_ON_DEVICE</code> (Gemini Nano), cloud via <code>ONLY_IN_CLOUD</code> (Gemini), routed by an explicit, inspectable switch. One <strong>Voice Card</strong> briefs both engines identically, so the voice survives the switch; one <strong>Brand Kit</strong> then drops the creator's signature mark, sign-off and © line onto the exported post — the same brand on every result, whichever brain wrote it. Every result is stamped with its engine and its measured time. Built on three pillars — <strong>Privacy, Consistency, Speed of delivery</strong> — for #BuildHybridAI 2026.</p>
+  <p class="footer-note">Demo mode appears when no Firebase config is present: routing and badges are real, generated text is a labelled local simulation. Add your Firebase config in <code>js/config.js</code> and every result becomes real.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

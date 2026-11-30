@@ -1,0 +1,1 @@
+{"description":"CaptionCraft — hybrid AI captions & alt text (Firebase AI Logic: Gemini Nano on-device, Gemini in the cloud). Built for #BuildHybridAI 2026.","license":"Apache-2.0","name":"captioncraft","private":true,"scripts":{"serve":"python3 -m http.server 8080","test":"node --test tests/smoke.test.mjs"},"type":"module","version":"1.0.0"}
