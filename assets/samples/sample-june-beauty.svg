@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="A beauty flat-lay with lipstick, brushes, compact and perfume">
+  <title>Sample photo: June's beauty flat-lay</title>
+  <desc>Flat illustration of a beauty flat-lay on a pale marble surface: a red lipstick, makeup brushes in a cup, an open powder compact with mirror, nail polish bottles and a perfume bottle.</desc>
+  <rect width="800" height="600" fill="#eef0f2"/>
+  <path d="M0 120 Q 220 90 420 130 T 800 110 V 600 H 0 Z" fill="#e3e7ec"/>
+  <path d="M60 480 Q 260 440 470 486 T 800 470 V 600 H 0 Z" fill="#dfe3e9"/>
+  <path d="M120 60 l180 540 M560 -20 l160 620 M300 -20 l-120 620" stroke="#ffffff" stroke-width="10" opacity="0.5"/>
+  <!-- lipstick -->
+  <g>
+    <rect x="150" y="300" width="54" height="130" rx="8" fill="#22252d"/>
+    <rect x="150" y="352" width="54" height="12" fill="#e8b04b"/>
+    <path d="M158 300 v-58 q0 -14 19 -22 q19 8 19 22 v58z" fill="#c22f3d"/>
+    <ellipse cx="177" cy="512" rx="70" ry="12" fill="#000000" opacity="0.10"/>
+  </g>
+  <!-- brush cup -->
+  <g>
+    <path d="M300 330 l14 108 q2 14 16 14 l84 0 q14 0 16 -14 l14 -108z" fill="#f4a6b7"/>
+    <rect x="296" y="318" width="152" height="18" rx="9" fill="#e58aa0"/>
+    <g stroke-linecap="round">
+      <path d="M330 322 l-18 -108" stroke="#a9713f" stroke-width="11"/>
+      <path d="M330 322 l-18 -108" stroke="#a9713f" stroke-width="11"/>
+      <path d="M372 320 l-2 -124" stroke="#8a5a2b" stroke-width="11"/>
+      <path d="M414 322 l22 -104" stroke="#a9713f" stroke-width="11"/>
+    </g>
+    <path d="M312 214 q-14 -26 4 -44 q20 16 12 44z" fill="#5b4a3f"/>
+    <path d="M370 196 q-8 -28 12 -42 q16 20 4 44z" fill="#7a6552"/>
+    <path d="M436 218 q2 -28 26 -36 q10 24 -8 42z" fill="#5b4a3f"/>
+    <ellipse cx="372" cy="512" rx="96" ry="12" fill="#000000" opacity="0.10"/>
+  </g>
+  <!-- open compact -->
+  <g>
+    <ellipse cx="590" cy="452" rx="96" ry="40" fill="#22252d"/>
+    <ellipse cx="590" cy="444" rx="84" ry="32" fill="#eec39b"/>
+    <ellipse cx="590" cy="444" rx="84" ry="32" fill="none" stroke="#d9a878" stroke-width="3"/>
+    <path d="M520 428 a96 66 0 0 1 140 0 l0 -64 a70 44 0 0 0 -140 0z" fill="#22252d"/>
+    <ellipse cx="590" cy="356" rx="58" ry="34" fill="#cfd8e3"/>
+    <ellipse cx="572" cy="346" rx="18" ry="10" fill="#ffffff" opacity="0.7"/>
+    <rect x="582" y="404" width="16" height="14" fill="#454a57"/>
+  </g>
+  <!-- nail polish -->
+  <g>
+    <rect x="96" y="452" width="40" height="52" rx="9" fill="#c22f3d"/>
+    <rect x="108" y="424" width="16" height="30" fill="#22252d"/>
+    <rect x="152" y="452" width="40" height="52" rx="9" fill="#f4a6b7"/>
+    <rect x="164" y="424" width="16" height="30" fill="#22252d"/>
+  </g>
+  <!-- perfume -->
+  <g>
+    <rect x="660" y="180" width="74" height="96" rx="12" fill="#f7d774" opacity="0.85"/>
+    <rect x="660" y="180" width="74" height="96" rx="12" fill="none" stroke="#d9b84a" stroke-width="3"/>
+    <rect x="684" y="150" width="26" height="32" fill="#b9c0cb"/>
+    <rect x="676" y="128" width="42" height="24" rx="5" fill="#22252d"/>
+    <rect x="676" y="216" width="42" height="30" fill="#ffffff" opacity="0.75"/>
+    <ellipse cx="697" cy="512" rx="0" ry="0" fill="none"/>
+  </g>
+  <!-- powder puffs / cotton -->
+  <g fill="#ffffff">
+    <circle cx="500" cy="520" r="20"/>
+    <circle cx="540" cy="528" r="16"/>
+    <circle cx="466" cy="530" r="14"/>
+  </g>
+  <g fill="#e8b04b">
+    <path d="M96 120 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/>
+    <path d="M716 340 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3z"/>
+  </g>
+</svg>
